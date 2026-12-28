@@ -155,12 +155,14 @@ function drawWhatsappQuote(m){
  x.fillStyle='#fffdfb';x.fillRect(0,0,1200,1200);
  x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
  // Original brand graphics, without shrinking the entire vertical document.
- x.drawImage(template,0,0,W,155,0,0,1200,155*1200/W);
+ // Keep the logo proportional and the decorative wave confined to the header.
+ x.drawImage(template,0,0,535,155,0,0,430,155*430/535);
+ x.drawImage(template,535,0,W-535,155,535,0,665,120);
  box(774,19,396,86,'#fff',G,3);
  txt('FOLIO DE COTIZACIÓN',972,48,370,18,'#5a4145','bold','center');
  txt(folio,972,83,370,28,'#b51c29','bold','center','Courier New');
- txt('COTIZACIÓN',600,200,1130,60,B,'bold','center','Georgia');
- txt('DE FINANCIAMIENTO',600,232,1130,35,I,'normal','center','Georgia');
+ txt('COTIZACIÓN',600,194,1130,60,B,'bold','center','Georgia');
+ txt('DE FINANCIAMIENTO',600,232,1130,34,I,'normal','center','Georgia');
  x.fillStyle=G;x.fillRect(40,217,145,2);x.fillRect(1015,217,145,2);
  // Full-width name, contact data and date.
  box(26,250,1148,159,'#fff',G,13);box(26,250,1148,38,grad(26,250,1148,[D,B,'#8f233f']),null,7);
