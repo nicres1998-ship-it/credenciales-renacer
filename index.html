@@ -155,10 +155,27 @@ function drawWhatsappQuote(m){
  const ribbon=(label,y)=>{box(26,y,1148,42,grad(26,y,1148,[D,B,'#8f233f']),null,7);txt(label,45,y+29,1100,28,'#fff','bold italic','left','Georgia')};
  x.fillStyle='#fffdfb';x.fillRect(0,0,1200,1200);
  x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
- // Original brand graphics, without shrinking the entire vertical document.
- // Keep the logo proportional and the decorative wave confined to the header.
- x.drawImage(template,0,0,535,155,0,0,430,155*430/535);
- x.drawImage(template,535,0,W-535,155,535,0,665,120);
+ // Clean isolated brand mark from the original artwork. Remove only the light
+ // paper background and gold ornament pixels, so no cropped wave fragments remain.
+ if(!drawWhatsappQuote.brandMark){
+  const mark=document.createElement('canvas');mark.width=485;mark.height=145;
+  const mc=mark.getContext('2d');mc.drawImage(template,42,5,485,145,0,0,485,145);
+  const im=mc.getImageData(0,0,485,145),p=im.data;
+  for(let i=0;i<p.length;i+=4){
+   const r=p[i],g=p[i+1],b=p[i+2],low=Math.min(r,g,b);
+   if((r-g>8&&g-b>9)||low>=229)p[i+3]=0;
+   else if(low>185)p[i+3]=Math.round(255*(229-low)/44);
+  }
+  mc.putImageData(im,0,0);drawWhatsappQuote.brandMark=mark;
+ }
+ x.drawImage(drawWhatsappQuote.brandMark,26,10,414,414*145/485);
+ // Continuous corner ribbon redrawn as a single shape with no detached fragments.
+ x.beginPath();x.moveTo(565,110);x.bezierCurveTo(775,73,842,0,978,0);
+ x.lineTo(1200,0);x.lineTo(1200,126);x.bezierCurveTo(985,56,805,55,565,110);x.closePath();
+ x.fillStyle=grad(565,0,635,['#b78b37','#f7e4a4','#b48535']);x.fill();
+ x.beginPath();x.moveTo(616,104);x.bezierCurveTo(794,66,863,4,998,0);
+ x.lineTo(1200,0);x.lineTo(1200,114);x.bezierCurveTo(1004,47,831,52,616,104);x.closePath();
+ x.fillStyle=grad(616,0,584,['#48101b','#8f1738','#581023']);x.fill();
  box(774,19,396,86,'#fff',G,3);
  txt('FOLIO DE COTIZACIÓN',972,48,370,18,'#5a4145','bold','center');
  txt(folio,972,83,370,28,'#b51c29','bold','center','Courier New');
