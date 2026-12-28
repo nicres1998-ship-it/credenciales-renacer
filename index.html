@@ -1,277 +1,148 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Verificación de Colaborador | Renacer Jurídico</title>
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cotizador | Renacer Jurídico</title><meta name="description" content="Cotizaciones preliminares de financiamiento para Modalidad 40"><link rel="icon" href="logo.webp"><style>
+:root{--wine:#74252d;--dark:#49151e;--ink:#252629;--muted:#6d6669;--line:#e7dfe0;--paper:#fff;--bg:#f6f4f3;--gold:#b18a5f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Arial,sans-serif}header{background:white;border-bottom:1px solid var(--line)}.head{max-width:1320px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:8px 30px;gap:20px}.head img{width:112px;height:103px;object-fit:contain}.brand{text-align:right;color:var(--wine);font-size:14px;font-weight:700;letter-spacing:.12em;line-height:1.6}.brand small{color:var(--muted);font-size:12px;font-weight:400;letter-spacing:.08em}main{max-width:1320px;margin:auto;padding:32px 30px 60px}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;padding-bottom:25px}.intro h1{font:600 35px/1.2 Georgia,serif;color:var(--dark);margin:0 0 7px}.intro p{margin:0;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(340px,410px) minmax(0,1fr);gap:28px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 8px 26px #4f1b1b0a}.panel-title{padding:20px 23px;border-bottom:1px solid var(--line);font-weight:700;font-size:18px;color:var(--dark)}.form-body{padding:22px 23px}.field{margin-bottom:20px}.field label{display:block;font-size:14px;font-weight:700;margin-bottom:7px}.field label small{font-weight:400;color:var(--muted);font-size:12px}input[type=text],input[type=tel],input[type=number],select{width:100%;padding:13px 12px;border:1px solid #d4cccd;border-radius:6px;font:inherit;background:white;color:var(--ink);min-width:0;min-height:48px}input:focus,select:focus{outline:2px solid #ad6b70;outline-offset:1px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.section-label{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--wine);border-bottom:1px solid var(--line);padding-bottom:8px;margin:2px 0 17px}.check{display:flex;gap:11px;align-items:flex-start;padding:15px;background:#faf6f6;border:1px solid #eadcdd;border-radius:7px;font-size:15px;line-height:1.4;cursor:pointer}.check input{width:20px;height:20px;accent-color:var(--wine);margin:0;flex-shrink:0}.hint{font-size:13px;color:var(--muted);line-height:1.5;margin:8px 0 0}.actions{display:grid;gap:10px;margin-top:20px}.btn{font:600 15px Arial,sans-serif;border:1px solid var(--wine);color:white;background:var(--wine);padding:14px;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:47px;transition:background .15s}.btn:hover{background:var(--dark)}.btn.secondary{color:var(--wine);background:white}.btn.secondary:hover{background:#f8eeee}.btn.reset{border-color:#d5cdce;color:#62585a;background:white}.btn.reset:hover{background:#f0e9ea}.btn:disabled{opacity:.45;cursor:not-allowed}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}.preview-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.preview-head span{font-size:12px;color:var(--wine);background:#f6e9e9;padding:7px 10px;border:1px solid #edd5d7;border-radius:4px;white-space:nowrap}.preview-shell{padding:23px;background:#eae6e6;max-height:1050px;overflow:auto}.doc{display:block;width:100%;height:auto;background:white;box-shadow:0 3px 17px #30202020}.status{min-height:18px;color:var(--wine);font-size:13px;margin:12px 0 0;line-height:1.4}.summary{border-top:1px solid var(--line);padding:16px 23px;font-size:14px;color:var(--muted);background:white}.summary strong{color:var(--wine)}.btn-icon{display:inline-block;width:18px;height:18px;flex-shrink:0}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.head{padding:8px 16px}.head img{width:90px;height:85px}main{padding:24px 14px 40px}.intro h1{font-size:28px}.preview-shell{padding:12px;max-height:none}.panel-title{padding:16px}.form-body{padding:18px}}@media(max-width:380px){.two,.buttons{grid-template-columns:1fr}.brand{font-size:12px}}
 
-<style>
-*{box-sizing:border-box}
-body{
-    margin:0;
-    font-family:Arial,Helvetica,sans-serif;
-    background:#f2f2f2;
-    color:#292929;
+/* Renacer visual system */
+:root{--wine:#782a37;--dark:#3e101b;--gold:#b99a64;--bg:#f4efef;--line:#e6dcda}
+body{background:radial-gradient(ellipse at 90% 0,#ece0e1 0,transparent 46%),#f5f1f0}
+header{background:linear-gradient(115deg,#35101b,#63232e 60%,#823645);border-bottom:3px solid var(--gold);box-shadow:0 7px 19px #3d101b15}
+.head{padding-top:12px;padding-bottom:12px}.head img{width:91px;height:100px;background:#fff;border:1px solid #d0b27e;border-radius:7px;padding:5px}
+.brand{color:#fff;letter-spacing:.11em;font-size:17px}.brand small{color:#ead5af;font-size:12px}
+.intro{align-items:center;border-bottom:1px solid #ddc9c6;margin-bottom:24px;padding-bottom:20px}.intro h1{font-weight:normal;font-size:36px;letter-spacing:-.02em}
+.intro p{max-width:340px;font-size:15px;text-align:right}
+.panel{border-radius:13px;border:1px solid #e2d3d2;box-shadow:0 12px 32px #4c162010}
+.panel-title{background:linear-gradient(110deg,#3e101b,#762a37);color:#fff;border-bottom:2px solid var(--gold);font-family:Georgia,serif;font-size:21px;font-weight:normal}
+.preview-head span{font-family:Arial,sans-serif;font-weight:700;letter-spacing:.08em;background:#f2e5d0;color:#54212c;border-color:#d8b984}
+.section-label{letter-spacing:.08em;font-size:13px;border-bottom:1px solid #e0cfc9}
+.btn{background:linear-gradient(120deg,#4b1621,#7f303e);border-color:#6b2732}.btn:hover{background:#3e101b}
+.btn.secondary{background:#fff;border-color:#b99a64;color:#551d2a}.btn.secondary:hover{background:#f8f1e6}
+.preview-shell{background:linear-gradient(135deg,#e6dcdc,#f3eded);padding:24px;max-height:none}.preview-shell:has(.doc.with-table){max-height:1050px}
+.doc{border:1px solid #d8cecc;box-shadow:0 5px 22px #3e101b20}
+.summary{background:#fbf7f3}
+@media(max-width:850px){.head img{width:76px;height:86px}.brand{font-size:14px}.intro{align-items:start;display:block}.intro h1{font-size:29px}.intro p{text-align:left;max-width:none}.preview-shell{padding:12px}}
+</style></head><body><header><div class="head"><img src="logo.webp" alt="Renacer Jurídico"><div class="brand">RENACER JURÍDICO<br><small>FINANCIAMIENTO · MODALIDAD 40</small></div></div></header><main><section class="intro"><h1>Cotizador de financiamiento</h1><p>Propuesta preliminar de financiamiento para Modalidad 40.</p></section><div class="layout"><section class="panel"><div class="panel-title">Datos de la cotización</div><form id="form" class="form-body" novalidate>
+<div class="section-label">DATOS DEL CLIENTE</div><div class="field"><label for="nombre">Nombre completo del cliente</label><input id="nombre" type="text" placeholder="Nombre y apellidos" maxlength="100" autocomplete="off"></div>
+<div class="field"><label for="telefono">Teléfono del cliente <small>(opcional)</small></label><input id="telefono" type="tel" inputmode="tel" autocomplete="off" maxlength="30" placeholder="Ej. 55 1234 5678"></div><div class="section-label">CONDICIONES DEL FINANCIAMIENTO</div><div class="field"><label for="monto">Monto del financiamiento (MXN)</label><input id="monto" type="number" placeholder="50000.00" min="1" max="100000000" step="0.01" inputmode="decimal"></div>
+<div class="two"><div class="field"><label for="plazo">Plazo</label><select id="plazo"></select></div><div class="field"><label for="tasa">Tasa anual fija (%)</label><input id="tasa" type="number" placeholder="10.3" min="0" max="1000" step="0.01" inputmode="decimal"></div></div>
+<label class="check"><input id="tabla" type="checkbox"> <span><strong>Incluir tabla de amortización</strong><br><span class="hint">Anexo sin nombre ni teléfono del cliente.</span></span></label>
+<div class="actions"><button type="button" class="btn" id="pdf" disabled>Descargar PDF</button><div class="buttons"><button type="button" class="btn secondary" id="png" disabled>Descargar imagen</button><button type="button" class="btn reset" id="nuevo">Nueva cotización</button></div></div>
+<p class="status" id="status" role="status"></p><p class="hint">Los datos se procesan únicamente en este navegador. No se registra ni se envía información del cliente.</p></form></section>
+<section class="panel"><div class="panel-title preview-head">Vista previa <span>PRELIMINAR</span></div><div class="preview-shell"><canvas id="preview" class="doc" aria-label="Vista previa de cotización"></canvas></div><div class="summary" id="summary" aria-live="polite">Ingresa el monto y la tasa para calcular.</div></section></div></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), form=$('form'), logo=new Image();logo.src='logo.webp';const template=new Image();template.src='plantilla.webp';
+for(let i=1;i<=60;i++){const o=new Option(i+' '+(i===1?'mes':'meses'),i);$('plazo').add(o)}$('plazo').value='36';
+const fmt=n=>new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN',minimumFractionDigits:2}).format(n);
+const cents=n=>Math.round((n+Number.EPSILON)*100)/100;
+const fecha=()=>new Intl.DateTimeFormat('es-MX',{timeZone:'America/Mexico_City',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+let folio;function newFolio(){const a=new Uint32Array(1);crypto.getRandomValues(a);return 'COT-'+new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).replace(/[^0-9]/g,'')+'-'+a[0].toString(36).toUpperCase().padStart(7,'0')}
+folio=newFolio();
+function model(){let name=$('nombre').value.trim(),phone=$('telefono').value.trim(),p=Number($('monto').value),n=Number($('plazo').value),rate=Number($('tasa').value),r=rate/1200;let valid=$('monto').value!==''&&$('tasa').value!==''&&p>=1&&p<=100000000&&rate>=0&&rate<=1000&&Number.isInteger(n)&&n>=1&&n<=60&&Number.isFinite(p)&&Number.isFinite(rate);let rows=[],pay=0,total=0,interest=0;if(valid){p=cents(p);pay=cents(r===0?p/n:p*r/(-Math.expm1(-n*Math.log1p(r))));let bal=p;for(let i=1;i<=n;i++){const it=cents(bal*r),cap=i===n?bal:Math.min(bal,Math.max(0,cents(pay-it))),payment=cents(cap+it);bal=cents(bal-cap);total=cents(total+payment);interest=cents(interest+it);rows.push({i,payment,cap,it,bal})}}return {name,phone,p,n,rate,valid,ready:valid&&!!name,pay,total,interest,rows,include:$('tabla').checked}}
+const W=1086,TEMPLATE_H=1448,EXTRA=52,NOTE=64,QH=TEMPLATE_H+EXTRA+NOTE,PH=1536,burg='#75132b',ink='#28242a';
+function createCanvas(h){const c=document.createElement('canvas');c.width=W;c.height=h;return c}
+function readyTemplate(){return template.complete&&template.naturalWidth===W&&template.naturalHeight===TEMPLATE_H}
+function drawQuote(c,m,forPDF=false){
+ c.width=W;c.height=forPDF?PH:QH;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,c.height);
+ if(!readyTemplate()){x.fillStyle=burg;x.font='28px Arial';x.fillText('Cargando plantilla de cotización…',50,90);return c}
+ x.save();const scale=forPDF?Math.min(1,PH/QH):1;
+ x.translate((W-W*scale)/2,forPDF?(PH-QH*scale)/2:0);x.scale(scale,scale);
+ x.drawImage(template,0,0,W,382,0,0,W,382);
+ // Remove old folio/label strokes still present above the original crop line.
+ x.fillStyle='#fdfdfc';x.fillRect(480,363,563,19);
+ x.drawImage(template,0,530,W,700,0,530+EXTRA,W,700);
+ x.drawImage(template,0,1230,W,TEMPLATE_H-1230,0,1230+EXTRA+NOTE,W,TEMPLATE_H-1230);
+ // Replace only the sample-value areas, reconstructing their original background
+ // from the adjacent clean rows of the same supplied template.
+ function clearField(l,t,r,b,top=t-1,bottom=b+1){
+  const w=r-l;for(let yy=t;yy<=b;yy++){let f=(yy-t)/Math.max(1,b-t);
+   x.globalAlpha=1;x.drawImage(template,l,top,w,1,l,yy,w,1);
+   x.globalAlpha=f;x.drawImage(template,l,bottom,w,1,l,yy,w,1);
+  }x.globalAlpha=1;
+ }
+ function text(value,left,base,max,size=30,color=burg,font='Arial',style='bold',align='left'){
+   x.font=style+' '+size+'px '+font;x.fillStyle=color;x.textAlign=align;x.textBaseline='alphabetic';
+   // Shrink long values without ever exceeding their original field.
+   const measured=x.measureText(value).width;if(measured>max){x.font=style+' '+Math.max(15,Math.floor(size*max/measured))+'px '+font}
+   x.fillText(value,left,base,max);
+ }
+ // Invoice-style quote identifier, at the top right of the original header.
+ x.fillStyle='#fff';x.fillRect(700,25,355,91);
+ x.strokeStyle='#b09451';x.lineWidth=1.7;x.strokeRect(700,25,355,91);
+ text('FOLIO DE COTIZACIÓN',877.5,53,328,18,'#5a4145','Arial','bold','center');
+ text(folio,877.5,91,326,26,'#b51c29','Courier New','bold','center');
+ // A full-width name, followed by an aligned two-column contact/date row.
+ // Extend the original client block while keeping every other template element.
+ x.fillStyle='#fdfcfb';x.fillRect(0,382,W,148+EXTRA);
+ x.fillStyle='#fdfdfc';x.beginPath();x.moveTo(31,382);x.lineTo(1055,382);x.lineTo(1055,554);x.quadraticCurveTo(1055,578,1031,578);x.lineTo(55,578);x.quadraticCurveTo(31,578,31,554);x.closePath();x.fill();
+ x.strokeStyle='#b09451';x.lineWidth=1.6;x.beginPath();x.moveTo(31,382);x.lineTo(31,554);x.quadraticCurveTo(31,578,55,578);x.lineTo(1031,578);x.quadraticCurveTo(1055,578,1055,554);x.lineTo(1055,382);x.stroke();
+ const labelColor='#4c4245', name=m.name||'Nombre del cliente';
+ text('Nombre completo',69,407,942,23,labelColor,'Arial','normal');
+ x.font='bold 35px Arial';const wide=x.measureText(name).width>942;
+ let lines=[name];
+ if(wide&&name.includes(' ')){
+   const words=name.split(/\s+/);let best=null;
+   for(let i=1;i<words.length;i++){
+     const a=words.slice(0,i).join(' '),b=words.slice(i).join(' ');
+     const cost=Math.max(x.measureText(a).width,x.measureText(b).width);
+     if(!best||cost<best.cost)best={a,b,cost};
+   }
+   if(best)lines=[best.a,best.b];
+ }
+ lines.forEach((v,i)=>text(v,69,(lines.length>1?444:453)+i*36,942,35,burg));
+ const lineY=lines.length>1?489:471, labelY=lineY+27, valueY=lineY+58;
+ x.fillStyle='#d6c7a5';x.fillRect(69,lineY,942,1.6);
+ const fieldsClient=[['Teléfono',m.phone||'—',69,452,28],['Fecha de expedición',fecha(),576,435,28]];
+ fieldsClient.forEach(([label,value,left,width,size],i)=>{
+   text(label,left,labelY,width,21,labelColor,'Arial','normal');
+   text(value,left,valueY,width,size,burg);
+   if(i<fieldsClient.length-1){x.fillStyle='#d6c7a5';x.fillRect(543,lineY+12,1.4,53);}
+ });
+ // Subsequent fields retain their original positions in the lower portion.
+ x.translate(0,EXTRA);
+ const vals=[m.valid?fmt(m.p):'—',m.n+' meses',m.valid?m.rate.toLocaleString('es-MX',{maximumFractionDigits:4})+'%':'—',m.valid?fmt(m.interest):'—'];
+ const fields=[[35,338,185,290],[348,549,449,188],[562,796,679,220],[807,1051,928,230]];
+ fields.forEach(([l,r,mid,max],i)=>{clearField(l,708,r,764,705,769);text(vals[i],mid,750,max,i===2?52:43,burg,'Georgia','bold','center')});
+ clearField(600,826,959,908,823,910);text(m.valid?fmt(m.pay):'—',780,892,350,78,'#490e1b','Georgia','bold italic','center');
+ clearField(600,949,1043,1029,946,1032);text(m.valid?fmt(m.total):'—',823,1015,430,78,'#490e1b','Georgia','bold italic','center');
+ // Additional financing condition before the original corporate footer.
+ x.fillStyle='#fffdf9';x.fillRect(0,1230,W,NOTE);
+ x.fillStyle='#f9f3e7';x.fillRect(28,1233,1030,57);
+ x.strokeStyle='#b09451';x.lineWidth=1.4;x.strokeRect(28,1233,1030,57);
+ text('Liquidación anticipada: a partir de los 6 meses podrá liquidar el crédito',543,1256,1000,23,burg,'Arial','bold','center');
+ text('sobre el saldo insoluto, conforme a las condiciones del contrato.',543,1281,1000,22,ink,'Arial','normal','center');
+ x.restore();return c;
 }
-.top{
-    height:9px;
-    background:#760b18;
+function drawTable(c,rows,forPDF=false,page=0,pages=0){
+ c.width=W;c.height=forPDF?PH:Math.max(320,245+rows.length*43);const x=c.getContext('2d');
+ const rect=(l,t,w,h,color)=>{x.fillStyle=color;x.fillRect(l,t,w,h)};
+ const text=(s,l,y,size=23,color=ink,weight='normal',align='left',max=1000)=>{x.fillStyle=color;x.font=weight+' '+size+'px Arial';x.textAlign=align;x.textBaseline='alphabetic';x.fillText(s,l,y,max)};
+ rect(0,0,W,c.height,'#fff');
+ rect(42,34,1002,4,burg);text('TABLA DE AMORTIZACIÓN PRELIMINAR',543,84,31,burg,'bold','center',970);
+ const ends=[112,345,576,805,1025],cols=['Mes','Pago','Capital','Interés','Saldo'];let y=113;
+ rect(42,y,1002,48,burg);cols.forEach((v,i)=>text(v,ends[i],y+32,23,'#fff','bold','right',200));y+=48;
+ rows.forEach((r,i)=>{if(i%2===0)rect(42,y,1002,43,'#f8f3f2');[String(r.i),fmt(r.payment),fmt(r.cap),fmt(r.it),fmt(r.bal)].forEach((v,j)=>text(v,ends[j],y+29,22,ink,'normal','right',j?220:60));y+=43;});
+ rect(42,y,1002,2,'#bd9a59');
+ text('Cotización preliminar · Sin validez contractual. Sujeta a evaluación y autorización.',42,y+32,19,burg,'bold','left',1002);
+ text('La última mensualidad puede variar por redondeo. Importes en MXN.',42,y+59,19,'#605659','normal','left',1002);
+ if(pages)text('Anexo '+page+' de '+pages,1044,c.height-30,18,'#605659','normal','right');
+ return c;
 }
-header{
-    background:white;
-    text-align:center;
-    padding:24px 20px 20px;
-    border-bottom:1px solid #ddd;
+function render(c,m,rows=[]){
+ const q=drawQuote(createCanvas(QH),m);
+ if(!rows.length){c.width=W;c.height=QH;c.getContext('2d').drawImage(q,0,0);return c}
+ const t=drawTable(createCanvas(1),rows);c.width=W;c.height=QH+18+t.height;const x=c.getContext('2d');
+ x.fillStyle='#eee7e7';x.fillRect(0,0,W,c.height);x.drawImage(q,0,0);x.drawImage(t,0,QH+18);return c;
 }
-.logo{
-    font-family:Georgia,serif;
-    font-size:30px;
-    letter-spacing:2px;
-    color:#760b18;
-    font-weight:bold;
-}
-.logo span{
-    color:#333;
-    font-weight:normal;
-}
-.subtitle{
-    font-size:11px;
-    letter-spacing:3px;
-    margin-top:6px;
-    color:#777;
-}
-.container{
-    max-width:720px;
-    margin:25px auto;
-    padding:0 15px 35px;
-}
-.card{
-    background:white;
-    border-radius:16px;
-    overflow:hidden;
-    box-shadow:0 5px 22px rgba(0,0,0,.10);
-}
-.banner{
-    background:#760b18;
-    color:white;
-    padding:16px 20px;
-    text-align:center;
-}
-.banner h2{
-    margin:0;
-    font-size:19px;
-}
-.profile{
-    text-align:center;
-    padding:27px 20px 20px;
-}
-.photo{
-    width:155px;
-    height:155px;
-    border-radius:50%;
-    object-fit:cover;
-    border:5px solid #eee;
-    background:#eee;
-}
-h1{
-    margin:15px 0 5px;
-    font-size:25px;
-    color:#6e0916;
-}
-.position{
-    font-size:17px;
-    font-weight:bold;
-}
-.status{
-    display:inline-block;
-    margin-top:13px;
-    background:#eaf7ee;
-    color:#16743a;
-    border:1px solid #b9dfc5;
-    padding:8px 17px;
-    border-radius:30px;
-    font-weight:bold;
-    font-size:14px;
-}
-.section{
-    padding:20px 28px;
-    border-top:1px solid #eee;
-}
-.section h3{
-    margin:0 0 13px;
-    color:#760b18;
-    font-size:17px;
-}
-.row{
-    margin:9px 0;
-    line-height:1.5;
-}
-.label{
-    font-weight:bold;
-}
-.company{
-    background:#faf7f4;
-}
-.notice{
-    background:#760b18;
-    color:white;
-    text-align:center;
-    padding:19px;
-    line-height:1.5;
-    font-size:13px;
-}
-.verify{
-    text-align:center;
-    padding:17px;
-    color:#555;
-    font-size:12px;
-}
-@media(max-width:600px){
-    .container{margin:15px auto}
-    .section{padding:19px}
-    h1{font-size:22px}
-}
-</style>
-</head>
-
-<body>
-
-<div class="top"></div>
-
-<header>
-    <div class="logo">RENACER <span>JURÍDICO</span></div>
-    <div class="subtitle">VERIFICACIÓN DE COLABORADOR</div>
-</header>
-
-<div class="container">
-
-<div class="card">
-
-<div class="banner">
-    <h2>PERFIL PROFESIONAL</h2>
-</div>
-
-<div class="profile">
-
-    <img class="photo"
-    src="fredy.jpeg"
-    alt="Fotografía de Fredy Ocaña Herrera">
-
-    <h1>FREDY OCAÑA HERRERA</h1>
-
-    <div class="position">Asesor Jurídico</div>
-
-    <div class="status">
-        ✓ COLABORADOR ACTIVO
-    </div>
-
-</div>
-
-<div class="section">
-    <h3>Información profesional</h3>
-
-    <div class="row">
-        <span class="label">Formación:</span>
-        Licenciatura en Derecho
-    </div>
-
-    <div class="row">
-        <span class="label">Área de especialización:</span>
-        Derecho de la Seguridad Social
-    </div>
-
-    <div class="row">
-        <span class="label">Área de desempeño:</span>
-        Asesoría jurídica y pensional
-    </div>
-
-    <div class="row">
-        <span class="label">Antigüedad:</span>
-        2 años 6 meses
-    </div>
-</div>
-
-<div class="section">
-    <h3>Historial dentro de la organización</h3>
-
-    <div class="row">
-        Fredy Ocaña Herrera forma parte del equipo de
-        Renacer Jurídico, desempeñando actividades de
-        orientación, atención y seguimiento de clientes
-        en asuntos relacionados con servicios jurídicos
-        y de seguridad social.
-    </div>
-
-    <div class="row">
-        Su actividad se encuentra enfocada principalmente
-        en la atención de asuntos relacionados con
-        pensiones, seguridad social y acompañamiento
-        durante los procesos gestionados por la organización.
-    </div>
-</div>
-
-<div class="section">
-    <h3>Contacto del colaborador</h3>
-
-    <div class="row">
-        <span class="label">Teléfono:</span>
-        229 268 6429
-    </div>
-</div>
-
-<div class="section company">
-    <h3>Información de la organización</h3>
-
-    <div class="row">
-        <span class="label">Nombre comercial:</span>
-        RENACER JURÍDICO
-    </div>
-
-    <div class="row">
-    <span class="label">Validación fiscal:</span>
-    <a href="https://siat.sat.gob.mx/app/qr/faces/pages/mobile/validadorqr.jsf?D1=10&D2=1&D3=14120328000_CSI140905T96"
-       target="_blank"
-       rel="noopener noreferrer"
-       style="color:#760b18;font-weight:bold;text-decoration:underline;">
-        CLICK AQUÍ
-    </a>
-</div>
-
-    <div class="row">
-        <span class="label">Razón social:</span><br>
-        CH SERVICIOS INTEGRALES DEL SURESTE, S.A. DE C.V.
-    </div>
-
-    <div class="row">
-        <span class="label">RFC:</span>
-        CSI140905T96
-    </div>
-
-    <div class="row">
-        <span class="label">Domicilio fiscal:</span><br>
-        Calle Las Begonias, MZA. 26, L 41, #253B Planta Alta,
-        C.P. 29040, Tuxtla Gutiérrez, Chiapas, México.
-    </div>
-
-    <div class="row">
-        <span class="label">Domicilio convencional — Área Administrativa:</span><br>
-        Av. Presidente Mazaryk #219, Col. Polanco 5ta Secc.,
-        C.P. 11560, Alcaldía Miguel Hidalgo, CDMX, México.
-    </div>
-</div>
-
-<div class="notice">
-    Esta ficha digital tiene como finalidad permitir al cliente
-    consultar la información profesional proporcionada por
-    Renacer Jurídico respecto del colaborador.
-</div>
-
-<div class="verify">
-    RENACER JURÍDICO · FICHA DIGITAL DE COLABORADOR
-</div>
-
-</div>
-</div>
-
-</body>
-</html>
+function update(){let m=model();$('preview').classList.toggle('with-table',m.include&&m.valid);render($('preview'),m,m.include&&m.valid?m.rows:[]);$('pdf').disabled=$('png').disabled=!m.ready||!readyTemplate();$('summary').textContent=m.valid?'Mensualidad estimada: '+fmt(m.pay)+' · Total: '+fmt(m.total):'Ingresa el monto y la tasa para calcular.';$('status').textContent=m.valid&&!m.name?'Escribe el nombre del cliente para descargar.':''}
+form.addEventListener('input',update);form.addEventListener('change',update);form.addEventListener('submit',e=>e.preventDefault());logo.onload=update;template.onload=update;template.onerror=()=>{$('status').textContent='No se pudo cargar la plantilla. Recarga la página.'};$('nuevo').onclick=()=>{form.reset();$('plazo').value='36';folio=newFolio();update();$('nombre').focus()};
+function filename(m,ext){return 'RENACER_COTIZACION_'+m.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'_').replace(/^_|_$/g,'').toUpperCase()+'_'+folio+'.'+ext}
+function download(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
+$('png').onclick=()=>{let m=model();if(!m.ready||!readyTemplate())return;let c=render(createCanvas(1),m,m.include?m.rows:[]);c.toBlob(b=>{if(b)download(b,filename(m,'png'));else $('status').textContent='No se pudo generar la imagen.'},'image/png')};
+function pdfBlob(canvases){let chunks=[],offset=0,offs=[0],enc=new TextEncoder(),add=v=>{let a=typeof v==='string'?enc.encode(v):v;chunks.push(a);offset+=a.length},obj=(id,body)=>{offs[id]=offset;add(id+' 0 obj\n');body();add('\nendobj\n')};add('%PDF-1.4\n');obj(1,()=>add('<< /Type /Catalog /Pages 2 0 R >>'));obj(2,()=>add('<< /Type /Pages /Count '+canvases.length+' /Kids ['+canvases.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>'));canvases.forEach((c,i)=>{let id=3+i*3,w=595.28,h=c.height/c.width*w;let raw=atob(c.toDataURL('image/jpeg',.95).split(',')[1]),bytes=Uint8Array.from(raw,s=>s.charCodeAt(0));obj(id,()=>add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+w+' '+h+'] /Resources << /XObject << /Im0 '+(id+1)+' 0 R >> >> /Contents '+(id+2)+' 0 R >>'));obj(id+1,()=>{add('<< /Type /XObject /Subtype /Image /Width '+c.width+' /Height '+c.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+bytes.length+' >>\nstream\n');add(bytes);add('\nendstream')});let code='q '+w+' 0 0 '+h+' 0 0 cm /Im0 Do Q';obj(id+2,()=>add('<< /Length '+enc.encode(code).length+' >>\nstream\n'+code+'\nendstream'))});let start=offset;add('xref\n0 '+offs.length+'\n0000000000 65535 f \n');for(let i=1;i<offs.length;i++)add(String(offs[i]).padStart(10,'0')+' 00000 n \n');add('trailer\n<< /Size '+offs.length+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF');return new Blob(chunks,{type:'application/pdf'})}
+$('pdf').onclick=()=>{let m=model();if(!m.ready||!readyTemplate())return;
+const cs=[drawQuote(createCanvas(PH),m,true)];
+if(m.include){let groups=[];for(let i=0;i<m.rows.length;i+=28)groups.push(m.rows.slice(i,i+28));groups.forEach((rows,i)=>cs.push(drawTable(createCanvas(PH),rows,true,i+1,groups.length)))}
+download(pdfBlob(cs),filename(m,'pdf'))};update();
+</script></body></html>
