@@ -159,7 +159,7 @@ function drawWhatsappQuote(m){
  box(774,19,396,86,'#fff',G,3);
  txt('FOLIO DE COTIZACIÓN',972,48,370,18,'#5a4145','bold','center');
  txt(folio,972,83,370,28,'#b51c29','bold','center','Courier New');
- txt('COTIZACIÓN',600,191,1130,64,B,'bold','center','Georgia');
+ txt('COTIZACIÓN',600,200,1130,60,B,'bold','center','Georgia');
  txt('DE FINANCIAMIENTO',600,232,1130,35,I,'normal','center','Georgia');
  x.fillStyle=G;x.fillRect(40,217,145,2);x.fillRect(1015,217,145,2);
  // Full-width name, contact data and date.
@@ -182,7 +182,7 @@ function drawWhatsappQuote(m){
   box(26,y,1148,69,grad(26,y,1148,['#a56725','#f9e8b3','#d5a954']),G,10);
   x.save();x.beginPath();x.roundRect(27,y+1,1146,67,9);x.clip();x.beginPath();x.moveTo(26,y);x.lineTo(570,y);x.lineTo(532,y+69);x.lineTo(26,y+69);x.closePath();x.fillStyle=grad(26,y,550,[D,B]);x.fill();x.restore();
   txt(label,45,y+44,485,32,'#fff','bold italic','left','Georgia');
-  txt(value,852,y+48,currency?480:584,47,D,'bold italic','center','Georgia');
+  txt(value,852,y+50,currency?480:584,55,D,'bold italic','center','Georgia');
   if(currency)txt('MXN',1147,y+46,70,21,D,'bold','right','Georgia');
  }
  totalBar(585,'Mensualidad estimada',m.valid?fmt(m.pay):'—',true);
